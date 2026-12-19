@@ -1,6 +1,21 @@
 function ConvertFrom-IngredientText {
+    <#
+    .SYNOPSIS
+    Parses ingredient text into structured ingredients.
+
+    .DESCRIPTION
+    Parses one ingredient per line into quantity, unit, item, and original text.
+
+    .PARAMETER Text
+    Ingredient lines to parse.
+
+    .EXAMPLE
+    $params = @{ Text = '1 cup flour' }
+    ConvertFrom-IngredientText @params
+    #>
     [CmdletBinding()]
     param(
+        [Parameter()]
         [string]$Text
     )
 
@@ -69,26 +84,34 @@ function ConvertFrom-IngredientText {
     # ------------------------------------------------------------
     # 3) Fraction conversion helpers
     # ------------------------------------------------------------
-    function Convert-FractionGlyphToAscii {
-        param([string]$s)
+    $convertFractionGlyphToAscii = {
+        [CmdletBinding()]
+        param(
+            [Parameter()]
+            [string]$Value
+        )
 
-        if (-not $s) { return $s }
+        if (-not $Value) { return $Value }
 
-        $s = $s.Replace("¼","1/4").Replace("½","1/2").Replace("¾","3/4")
-        $s = $s.Replace("⅓","1/3").Replace("⅔","2/3")
-        $s = $s.Replace("⅛","1/8").Replace("⅜","3/8").Replace("⅝","5/8").Replace("⅞","7/8")
-        $s
+        $Value = $Value.Replace("¼", "1/4").Replace("½", "1/2").Replace("¾", "3/4")
+        $Value = $Value.Replace("⅓", "1/3").Replace("⅔", "2/3")
+        $Value = $Value.Replace("⅛", "1/8").Replace("⅜", "3/8").Replace("⅝", "5/8").Replace("⅞", "7/8")
+        $Value
     }
 
-    function Normalize-Quantity {
-        param([string]$q)
+    $normalizeQuantity = {
+        [CmdletBinding()]
+        param(
+            [Parameter()]
+            [string]$QuantityText
+        )
 
-        $q = (Convert-FractionGlyphToAscii $q).Trim()
+        $QuantityText = (& $convertFractionGlyphToAscii $QuantityText).Trim()
 
         # Convert "1-1/2" -> "1 1/2"
-        $q = $q -replace "^(\d+)-(\d+/\d+)$", '$1 $2'
+        $QuantityText = $QuantityText -replace "^(\d+)-(\d+/\d+)$", '$1 $2'
 
-        $q
+        $QuantityText
     }
 
     # ------------------------------------------------------------
@@ -97,7 +120,7 @@ function ConvertFrom-IngredientText {
     $results = foreach ($line in $lines) {
 
         $original = $line
-        $line = Convert-FractionGlyphToAscii $line
+        $line = & $convertFractionGlyphToAscii $line
 
         $quantity = ""
         $unit = ""
@@ -118,7 +141,7 @@ function ConvertFrom-IngredientText {
         $qtyPattern = '^(?<qty>(\d+\s+\d+/\d+)|(\d+/\d+)|(\d+(\.\d+)?)|(\d+\s*-\s*\d+(\.\d+)?))\s+(?<rest>.+)$'
 
         if ($line -match $qtyPattern) {
-            $quantity = Normalize-Quantity $Matches.qty
+            $quantity = & $normalizeQuantity $Matches.qty
             $rest = $Matches.rest.Trim()
 
             # If next token is a parenthetical like "(14 oz)" keep it in item

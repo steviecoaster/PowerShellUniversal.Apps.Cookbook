@@ -1,6 +1,21 @@
 function Get-Tag {
+    <#
+    .SYNOPSIS
+    Gets tags used by recipes.
+
+    .DESCRIPTION
+    Returns tags with recipe counts, ordered by count and then name.
+
+    .PARAMETER Limit
+    Maximum number of tags to return. The default is 50.
+
+    .EXAMPLE
+    $params = @{ Limit = 20 }
+    Get-Tag @params
+    #>
     [CmdletBinding()]
     param(
+        [Parameter()]
         [int]$Limit = 50
     )
 

@@ -1,4 +1,15 @@
 function Initialize-CookbookData {
+    <#
+    .SYNOPSIS
+    Initializes the configured cookbook database.
+
+    .DESCRIPTION
+    Ensures the database file exists and applies the configured schema. The
+    module's database and schema variables must already be initialized.
+
+    .EXAMPLE
+    Initialize-CookbookData
+    #>
     [CmdletBinding()]
     param()
 

@@ -1,4 +1,14 @@
 function Get-RecipeStat {
+    <#
+    .SYNOPSIS
+    Gets cookbook recipe, favorite, and tag counts.
+
+    .DESCRIPTION
+    Returns an object containing RecipeCount, FavoriteCount, and TagCount.
+
+    .EXAMPLE
+    Get-RecipeStat
+    #>
     [CmdletBinding()]
     param()
 

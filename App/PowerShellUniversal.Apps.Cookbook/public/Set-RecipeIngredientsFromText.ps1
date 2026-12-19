@@ -1,9 +1,28 @@
 function Set-RecipeIngredientsFromText {
+    <#
+    .SYNOPSIS
+    Replaces a recipe's ingredients from text.
+
+    .DESCRIPTION
+    Parses one ingredient per line and replaces the recipe's existing ingredient
+    records. Empty text clears the ingredients.
+
+    .PARAMETER RecipeId
+    Identifier of the recipe to update.
+
+    .PARAMETER Text
+    Ingredient text containing one ingredient per line.
+
+    .EXAMPLE
+    $params = @{ RecipeId = 42; Text = '1 cup flour' }
+    Set-RecipeIngredientsFromText @params
+    #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]
         [int]$RecipeId,
 
+        [Parameter()]
         [string]$Text
     )
 

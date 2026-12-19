@@ -1,5 +1,19 @@
-
 function Get-RecipeImageUrl {
+    <#
+    .SYNOPSIS
+    Builds the endpoint URL for a recipe image.
+
+    .DESCRIPTION
+    Returns an image URL with an update-time cache key when available, or null
+    when no image is recorded.
+
+    .PARAMETER RecipeId
+    Identifier of the recipe whose image URL to build.
+
+    .EXAMPLE
+    $params = @{ RecipeId = 42 }
+    Get-RecipeImageUrl @params
+    #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

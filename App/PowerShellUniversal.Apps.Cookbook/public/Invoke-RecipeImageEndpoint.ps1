@@ -1,4 +1,19 @@
 function Invoke-RecipeImageEndpoint {
+    <#
+    .SYNOPSIS
+    Returns a recipe image through a PowerShell Universal API response.
+
+    .DESCRIPTION
+    Reads the configured image file and returns its bytes with a content type,
+    or a 404 response when its metadata or file is unavailable.
+
+    .PARAMETER Id
+    Identifier of the recipe whose image to return.
+
+    .EXAMPLE
+    $params = @{ Id = 42 }
+    Invoke-RecipeImageEndpoint @params
+    #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

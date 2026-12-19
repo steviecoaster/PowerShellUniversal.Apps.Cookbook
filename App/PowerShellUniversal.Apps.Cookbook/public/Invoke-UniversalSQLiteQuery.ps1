@@ -1,4 +1,22 @@
 function Invoke-UniversalSQLiteQuery {
+    <#
+    .SYNOPSIS
+    Runs SQL against a SQLite database file.
+
+    .DESCRIPTION
+    Uses the sqlite3 executable with foreign keys enabled and converts supported
+    JSON or CSV output to PowerShell objects.
+
+    .PARAMETER Path
+    Path to an existing SQLite database file.
+
+    .PARAMETER Query
+    SQL text to execute.
+
+    .EXAMPLE
+    $params = @{ Path = '.\recipes.db'; Query = 'SELECT 1 AS Value;' }
+    Invoke-UniversalSQLiteQuery @params
+    #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

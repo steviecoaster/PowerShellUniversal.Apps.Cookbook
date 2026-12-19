@@ -1,4 +1,19 @@
 function Get-RecipeImageInfo {
+    <#
+    .SYNOPSIS
+    Gets metadata for a recipe image.
+
+    .DESCRIPTION
+    Returns the stored file name, update time, and extension, or null when no
+    image is recorded for the recipe.
+
+    .PARAMETER RecipeId
+    Identifier of the recipe whose image metadata to retrieve.
+
+    .EXAMPLE
+    $params = @{ RecipeId = 42 }
+    Get-RecipeImageInfo @params
+    #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

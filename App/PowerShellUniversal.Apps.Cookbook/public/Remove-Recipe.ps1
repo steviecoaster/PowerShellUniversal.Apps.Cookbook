@@ -13,7 +13,8 @@ function Remove-Recipe {
     The ID of the recipe to delete.
 
     .EXAMPLE
-    Remove-Recipe -RecipeId 42
+    $params = @{ RecipeId = 42 }
+    Remove-Recipe @params
 
     .NOTES
     This operation cannot be undone. Use with caution.

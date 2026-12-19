@@ -1,4 +1,25 @@
 function Set-RecipeImage {
+    <#
+    .SYNOPSIS
+    Saves an image for a recipe.
+
+    .DESCRIPTION
+    Writes the supplied bytes to the image directory and updates the recipe's
+    image file name and update time in the database.
+
+    .PARAMETER RecipeId
+    Identifier of the recipe to update.
+
+    .PARAMETER Bytes
+    Image file contents to save.
+
+    .PARAMETER OriginalFileName
+    Original file name used to determine the saved file extension.
+
+    .EXAMPLE
+    $params = @{ RecipeId = 42; Bytes = [System.IO.File]::ReadAllBytes('recipe.jpg'); OriginalFileName = 'recipe.jpg' }
+    Set-RecipeImage @params
+    #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

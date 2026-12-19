@@ -1,9 +1,27 @@
 function Get-RecipeByTag {
+    <#
+    .SYNOPSIS
+    Gets recipes associated with a tag.
+
+    .DESCRIPTION
+    Returns matching recipes ordered by their last update time.
+
+    .PARAMETER TagName
+    Name of the tag to match.
+
+    .PARAMETER Limit
+    Maximum number of recipes to return. The default is 200.
+
+    .EXAMPLE
+    $params = @{ TagName = 'dinner'; Limit = 20 }
+    Get-RecipeByTag @params
+    #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]
         [string]$TagName,
 
+        [Parameter()]
         [int]$Limit = 200
     )
 

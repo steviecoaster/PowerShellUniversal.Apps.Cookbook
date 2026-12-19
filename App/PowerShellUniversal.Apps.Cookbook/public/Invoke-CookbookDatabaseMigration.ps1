@@ -1,4 +1,19 @@
 function Invoke-CookbookDatabaseMigration {
+    <#
+    .SYNOPSIS
+    Copies a legacy cookbook database to a new location.
+
+    .DESCRIPTION
+    Finds the first existing legacy database candidate and copies it to the
+    destination. An existing destination is not overwritten.
+
+    .PARAMETER DestinationDbPath
+    Path for the migrated database file.
+
+    .EXAMPLE
+    $params = @{ DestinationDbPath = '.\data\recipes.db' }
+    Invoke-CookbookDatabaseMigration @params
+    #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

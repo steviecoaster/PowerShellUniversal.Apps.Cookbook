@@ -1,4 +1,19 @@
 function Get-RecipeImageResponse {
+    <#
+    .SYNOPSIS
+    Builds a PowerShell Universal API response for a recipe image.
+
+    .DESCRIPTION
+    Reads the recorded image from the RecipeBook image directory and returns its
+    bytes with a content type, or a 404 response when the image is unavailable.
+
+    .PARAMETER Id
+    Identifier of the recipe whose image to return.
+
+    .EXAMPLE
+    $params = @{ Id = 42 }
+    Get-RecipeImageResponse @params
+    #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

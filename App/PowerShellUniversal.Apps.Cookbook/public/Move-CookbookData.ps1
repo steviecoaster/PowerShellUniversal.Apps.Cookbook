@@ -1,4 +1,15 @@
 function Move-CookbookData {
+    <#
+    .SYNOPSIS
+    Copies a legacy cookbook database to the configured path.
+
+    .DESCRIPTION
+    Copies the first matching legacy database when the configured destination
+    does not already exist. The original database is retained.
+
+    .EXAMPLE
+    Move-CookbookData
+    #>
     [CmdletBinding()]
     param()
 

@@ -1,4 +1,21 @@
 function Get-RecipeImageFilePath {
+    <#
+    .SYNOPSIS
+    Builds a path for a recipe image file.
+
+    .DESCRIPTION
+    Joins the supplied file name to the configured recipe image directory.
+
+    .PARAMETER RecipeId
+    Identifier of the recipe associated with the image.
+
+    .PARAMETER FileName
+    Name of the image file.
+
+    .EXAMPLE
+    $params = @{ RecipeId = 42; FileName = 'Recipe_42.jpg' }
+    Get-RecipeImageFilePath @params
+    #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

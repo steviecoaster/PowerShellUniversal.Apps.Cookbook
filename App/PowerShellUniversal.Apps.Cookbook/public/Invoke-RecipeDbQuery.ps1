@@ -1,4 +1,18 @@
 function Invoke-RecipeDbQuery {
+    <#
+    .SYNOPSIS
+    Runs SQL against the configured recipe database.
+
+    .DESCRIPTION
+    Ensures the database file exists and passes the query to the SQLite wrapper.
+
+    .PARAMETER Query
+    SQL text to execute.
+
+    .EXAMPLE
+    $params = @{ Query = 'SELECT RecipeId, Title FROM Recipes;' }
+    Invoke-RecipeDbQuery @params
+    #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

@@ -1,4 +1,15 @@
 function Start-Cookbook {
+    <#
+    .SYNOPSIS
+    Ensures the cookbook database is ready.
+
+    .DESCRIPTION
+    Creates the configured database and applies its schema when the database or
+    Recipes table is missing.
+
+    .EXAMPLE
+    Start-Cookbook
+    #>
     [CmdletBinding()]
     param()
 

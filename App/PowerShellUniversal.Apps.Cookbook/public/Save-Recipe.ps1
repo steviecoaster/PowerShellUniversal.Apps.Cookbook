@@ -1,4 +1,40 @@
 function Save-Recipe {
+    <#
+    .SYNOPSIS
+    Creates or updates a recipe.
+
+    .DESCRIPTION
+    Saves the recipe's descriptive fields and returns its identifier. A recipe
+    title is required.
+
+    .PARAMETER RecipeId
+    Identifier of the recipe to update. Zero creates a new recipe.
+
+    .PARAMETER Title
+    Recipe title; leading and trailing whitespace is removed.
+
+    .PARAMETER Description
+    Short description of the recipe.
+
+    .PARAMETER Notes
+    Additional recipe notes.
+
+    .PARAMETER Source
+    Recipe source or attribution.
+
+    .PARAMETER PrepTimeMin
+    Preparation time in minutes.
+
+    .PARAMETER CookTimeMin
+    Cooking time in minutes.
+
+    .PARAMETER Servings
+    Number of servings.
+
+    .EXAMPLE
+    $params = @{ Title = 'Pasta'; PrepTimeMin = 10; CookTimeMin = 15; Servings = 2 }
+    Save-Recipe @params
+    #>
     [CmdletBinding()]
     param(
         [Parameter()]
@@ -7,12 +43,22 @@ function Save-Recipe {
         [Parameter(Mandatory)]
         [string]$Title,
 
+        [Parameter()]
         [string]$Description,
+
+        [Parameter()]
         [string]$Notes,
+
+        [Parameter()]
         [string]$Source,
 
+        [Parameter()]
         [int]$PrepTimeMin = 0,
+
+        [Parameter()]
         [int]$CookTimeMin = 0,
+
+        [Parameter()]
         [int]$Servings = 0
     )
 

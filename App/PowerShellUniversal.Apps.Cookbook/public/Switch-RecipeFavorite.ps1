@@ -1,4 +1,18 @@
 function Switch-RecipeFavorite {
+    <#
+    .SYNOPSIS
+    Toggles a recipe's favorite status.
+
+    .DESCRIPTION
+    Switches the stored favorite flag and updates the recipe's timestamp.
+
+    .PARAMETER RecipeId
+    Identifier of the recipe to update.
+
+    .EXAMPLE
+    $params = @{ RecipeId = 42 }
+    Switch-RecipeFavorite @params
+    #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

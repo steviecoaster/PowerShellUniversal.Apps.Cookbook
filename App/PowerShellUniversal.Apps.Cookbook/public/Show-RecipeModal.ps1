@@ -1,4 +1,22 @@
 function Show-RecipeModal {
+    <#
+    .SYNOPSIS
+    Opens the add or edit recipe dialog.
+
+    .DESCRIPTION
+    Displays a PowerShell Universal modal for editing recipe details, ingredients,
+    directions, tags, and an existing recipe's image.
+
+    .PARAMETER RecipeId
+    Identifier of the recipe to edit. Zero opens the add dialog.
+
+    .PARAMETER SyncId
+    Component identifiers to refresh after the dialog closes or saves changes.
+
+    .EXAMPLE
+    $params = @{ RecipeId = 42; SyncId = @('recipeView') }
+    Show-RecipeModal @params
+    #>
     [CmdletBinding()]
     param(
         [Parameter()]
@@ -134,18 +152,21 @@ function Show-RecipeModal {
                 return
             }
 
-            $recipeIdOut = Save-Recipe -RecipeId $RecipeId `
-                -Title $Title `
-                -Description ($EventData.Description ?? "") `
-                -Notes ($EventData.Notes ?? "") `
-                -Source ($EventData.Source ?? "") `
-                -PrepTimeMin (ConvertTo-Int $EventData.PrepTimeMin) `
-                -CookTimeMin (ConvertTo-Int $EventData.CookTimeMin) `
-                -Servings (ConvertTo-Int $EventData.Servings)
+            $saveRecipe = @{
+                RecipeId = $RecipeId
+                Title = $Title
+                Description = $EventData.Description ?? ""
+                Notes = $EventData.Notes ?? ""
+                Source = $EventData.Source ?? ""
+                PrepTimeMin = ConvertTo-Int $EventData.PrepTimeMin
+                CookTimeMin = ConvertTo-Int $EventData.CookTimeMin
+                Servings = ConvertTo-Int $EventData.Servings
+            }
+            $recipeIdOut = Save-Recipe @saveRecipe
 
             Set-RecipeIngredientsFromText -RecipeId $recipeIdOut -Text ($EventData.Ingredients ?? "")
-            Set-RecipeStepsFromText       -RecipeId $recipeIdOut -Text ($EventData.Steps ?? "")
-            Set-RecipeTagFromText        -RecipeId $recipeIdOut -Text ($EventData.Tags ?? "")
+            Set-RecipeStepsFromText -RecipeId $recipeIdOut -Text ($EventData.Steps ?? "")
+            Set-RecipeTagFromText -RecipeId $recipeIdOut -Text ($EventData.Tags ?? "")
 
             Hide-UDModal
             Show-UDToast -Message "Saved!" -Duration 2000

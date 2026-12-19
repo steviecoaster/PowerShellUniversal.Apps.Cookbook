@@ -1,4 +1,14 @@
 function Get-RecipeImageFolder {
+    <#
+    .SYNOPSIS
+    Gets or creates the recipe image directory.
+
+    .DESCRIPTION
+    Returns the configured image directory and creates it when necessary.
+
+    .EXAMPLE
+    Get-RecipeImageFolder
+    #>
     [CmdletBinding()]
     param()
 

@@ -1,13 +1,16 @@
 function New-UDCookbookApp {
-    [CmdletBinding()]
-    Param()
     <#
     .SYNOPSIS
-    Creates a new Cookbook app.
+    Creates the PowerShell Universal cookbook app.
 
     .DESCRIPTION
-    Creates a new Cookbook app for PowerShell Universal.
+    Loads the cookbook page scripts and executes the app's dashboard script.
+
+    .EXAMPLE
+    New-UDCookbookApp
     #>
+    [CmdletBinding()]
+    param()
 
     try {
         # Get the module root from the module base

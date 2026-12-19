@@ -1,4 +1,15 @@
 function Get-RecipeMigrationFile {
+    <#
+    .SYNOPSIS
+    Gets numbered recipe database migration files.
+
+    .DESCRIPTION
+    Returns SQL files with numeric names from the module's data/migrations
+    directory, sorted by version number.
+
+    .EXAMPLE
+    Get-RecipeMigrationFile
+    #>
     [CmdletBinding()]
     param()
 

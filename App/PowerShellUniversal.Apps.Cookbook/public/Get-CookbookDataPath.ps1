@@ -1,4 +1,15 @@
 function Get-CookbookDataPath {
+    <#
+    .SYNOPSIS
+    Gets or creates the cookbook data directory.
+
+    .DESCRIPTION
+    Uses COOKBOOK_DATA_PATH when set; otherwise, locates a repository data
+    directory or uses the configured home-directory fallback.
+
+    .EXAMPLE
+    Get-CookbookDataPath
+    #>
     [CmdletBinding()]
     param()
 

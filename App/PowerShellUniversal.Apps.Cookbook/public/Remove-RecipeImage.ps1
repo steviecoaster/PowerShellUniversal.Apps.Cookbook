@@ -1,4 +1,19 @@
 function Remove-RecipeImage {
+    <#
+    .SYNOPSIS
+    Removes the image associated with a recipe.
+
+    .DESCRIPTION
+    Deletes the image file when present and clears the image metadata. Returns
+    false when no image is recorded and true after clearing an image.
+
+    .PARAMETER RecipeId
+    Identifier of the recipe whose image to remove.
+
+    .EXAMPLE
+    $params = @{ RecipeId = 42 }
+    Remove-RecipeImage @params
+    #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

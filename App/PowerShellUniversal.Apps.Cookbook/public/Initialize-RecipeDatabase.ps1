@@ -1,4 +1,22 @@
 function Initialize-RecipeDatabase {
+    <#
+    .SYNOPSIS
+    Applies a schema to a recipe database.
+
+    .DESCRIPTION
+    Creates the database file and parent directory when needed, then executes
+    schema SQL supplied as a file path or text.
+
+    .PARAMETER Schema
+    Path to a schema file or the SQL text to execute.
+
+    .PARAMETER Database
+    Path to the SQLite database file.
+
+    .EXAMPLE
+    $params = @{ Schema = '.\Schema.sql'; Database = '.\recipes.db' }
+    Initialize-RecipeDatabase @params
+    #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

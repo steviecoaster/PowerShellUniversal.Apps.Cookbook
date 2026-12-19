@@ -1,8 +1,34 @@
 function Get-Recipe {
+    <#
+    .SYNOPSIS
+    Gets recipes matching the supplied filters.
+
+    .DESCRIPTION
+    Searches titles and descriptions and can restrict results by tag or favorite
+    status. Results include their associated tag names.
+
+    .PARAMETER Search
+    Text to match against recipe titles and descriptions.
+
+    .PARAMETER Tag
+    Tag name used to restrict the results.
+
+    .PARAMETER FavoriteOnly
+    Returns only recipes marked as favorites.
+
+    .EXAMPLE
+    $params = @{ Search = 'pasta'; FavoriteOnly = $true }
+    Get-Recipe @params
+    #>
     [CmdletBinding()]
     param(
+        [Parameter()]
         [string]$Search = "",
+
+        [Parameter()]
         [string]$Tag = "",
+
+        [Parameter()]
         [switch]$FavoriteOnly
     )
 
