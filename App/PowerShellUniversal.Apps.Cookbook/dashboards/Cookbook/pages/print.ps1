@@ -11,104 +11,8 @@ $print = New-UDPage -Name "Print" -Url "/print/:id" -Blank -Content {
     $ingredients = Get-RecipeIngredient -RecipeId $recipeId
     $steps       = Get-RecipeStep -RecipeId $recipeId
 
-    New-UDStyle -Style @"
-        /* -------------------------------------------------------
-           Make the PRINT page look NOTHING like the main app
-           ------------------------------------------------------- */
-
-        /* Hide app chrome even on screen view for this route */
-        header, nav, aside, .MuiAppBar-root, .MuiDrawer-root, .MuiToolbar-root {
-            display: none !important;
-        }
-
-        body {
-            background: #ffffff !important;
-            color: #111111 !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        .print-wrap {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 24px 24px 60px 24px;
-        }
-
-        h1 {
-            font-size: 34px;
-            font-weight: 900;
-            margin: 0 0 10px 0;
-            line-height: 1.1;
-        }
-
-        .meta {
-            font-size: 13px;
-            color: #444;
-            margin-bottom: 14px;
-        }
-
-        .section-title {
-            margin-top: 18px;
-            margin-bottom: 8px;
-            font-size: 18px;
-            font-weight: 900;
-            border-bottom: 1px solid #ddd;
-            padding-bottom: 4px;
-        }
-
-        ul.ingredients {
-            margin: 0;
-            padding-left: 18px;
-        }
-
-        ul.ingredients li {
-            margin: 4px 0;
-            font-size: 14px;
-            line-height: 1.4;
-        }
-
-        ol.steps {
-            margin: 0;
-            padding-left: 22px;
-        }
-
-        ol.steps li {
-            margin: 8px 0;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        .top-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-
-        /* Buttons */
-        .top-actions button {
-            border-radius: 10px !important;
-            font-weight: 900 !important;
-            text-transform: none !important;
-        }
-
-        /* PRINT mode */
-        @media print {
-            .top-actions {
-                display: none !important;
-            }
-
-            body {
-                background: #ffffff !important;
-                color: #111111 !important;
-            }
-
-            .print-wrap {
-                padding: 0 !important;
-            }
-        }
-"@ -Content {
+    $styles = Import-PowerShellDataFile -Path (Join-Path (Get-Module 'PowerShellUniversal.Apps.Cookbook').ModuleBase 'dashboards/Cookbook/styles.psd1')
+    New-UDHtml -Markup "<style>$($styles.Print)</style>"
 
         New-UDElement -Tag "div" -Attributes @{ className = "print-wrap" } -Content {
 
@@ -188,5 +92,4 @@ $print = New-UDPage -Name "Print" -Url "/print/:id" -Blank -Content {
             # Optional auto-print:
             # New-UDHtml -Markup "<script>setTimeout(() => window.print(), 250);</script>"
         }
-    }
 }

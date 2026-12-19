@@ -1,7 +1,10 @@
 function Show-RecipeModal {
     [CmdletBinding()]
     param(
+        [Parameter()]
         [int]$RecipeId = 0,
+
+        [Parameter()]
         [string[]]$SyncId = @()
     )
 
@@ -25,89 +28,73 @@ function Show-RecipeModal {
     }
 
     Show-UDModal -FullWidth -MaxWidth xl -Header {
-        New-UDTypography -Text ($isEdit ? "Edit Recipe" : "Add Recipe") -Variant h5 -Style @{
-            "font-weight" = "950"
-        }
+        New-UDTypography -Text ($isEdit ? "Edit Recipe" : "Add Recipe") -Variant h5 -ClassName "modal-title"
     } -Content {
 
-        New-UDForm -Id "recipeForm" -Content {
+        New-UDForm -Id "recipeForm" -SubmitText "Save Recipe" -Content {
 
             New-UDGrid -Container -Spacing 2 -Content {
 
                 # LEFT COLUMN
-                New-UDGrid -Item -ExtraSmallSize 12 -MediumSize 6 -Content {
+                New-UDGrid -Item -ExtraSmallSize 12 -MediumSize 6 -ClassName "recipe-editor-column" -Content {
+
+                    New-UDTypography -Text "Recipe details" -Variant h6 -ClassName "recipe-editor-heading"
 
                     # IMAGE BLOCK (only when editing)
                     if ($isEdit) {
 
                         $imgPath = Get-RecipeImagePath -RecipeId $RecipeId
 
-                        if ($imgPath) {
-                            New-UDImage -Path $imgPath -Height 150 -Attributes @{
-                                style = @{
-                                    width = "100%"
-                                    borderRadius = "16px"
-                                    border = "1px solid rgba(181,140,255,0.22)"
-                                    objectFit = "cover"
-                                    marginBottom = "10px"
+                        New-UDElement -Tag "div" -Attributes @{ className = "recipe-editor-media" } -Content {
+                            New-UDDynamic -Id "recipeImage" -ArgumentList @($RecipeId) -Content {
+                                $ImageRecipeId = [int]$ArgumentList[0]
+                                $imagePath = Get-RecipeImagePath -RecipeId $ImageRecipeId
+                                if ($imagePath) {
+                                    $imageRecipe = Get-RecipeById -RecipeId $ImageRecipeId
+                                    New-UDImage -Path $imagePath -ClassName "modal-image" -Attributes @{ alt = $imageRecipe.Title }
+                                }
+                                else {
+                                    New-UDElement -Tag "div" -Attributes @{ className = "modal-image-placeholder" } -Content { }
+                                }
+                            }
+
+                            New-UDElement -Tag "div" -Attributes @{ className = "recipe-editor-media-actions" } -Content {
+                                New-UDUpload -Text "Upload Image" -Accept "image/*" -Variant outlined -OnUpload {
+
+                                    $data = $Body | ConvertFrom-Json
+
+                                    if (-not $data -or -not $data.Data) {
+                                        Show-UDToast -Message "Upload failed: no file data received." -Duration 5000 -BackgroundColor "#C62828"
+                                        return
+                                    }
+
+                                    $bytes = [System.Convert]::FromBase64String($data.Data)
+
+                                    if (-not $bytes -or $bytes.Length -eq 0) {
+                                        Show-UDToast -Message "Upload failed: decoded file was empty." -Duration 5000 -BackgroundColor "#C62828"
+                                        return
+                                    }
+
+                                    Set-RecipeImage -RecipeId $RecipeId -Bytes $bytes -OriginalFileName $data.Name
+
+                                    Show-UDToast -Message "Image saved!" -Duration 2000
+
+                                    Set-UDElement -Id "removeRecipeImage" -Properties @{ disabled = $false }
+                                    Sync-UDElement -Id "recipeImage" -ArgumentList @($RecipeId)
+                                }
+
+                                New-UDButton -Id "removeRecipeImage" -Text "Remove Image" -Variant text -Disabled:(!$imgPath) -OnClick {
+                                    Remove-RecipeImage -RecipeId $RecipeId
+                                    Show-UDToast -Message "Image removed" -Duration 2000
+
+                                    Set-UDElement -Id "removeRecipeImage" -Properties @{ disabled = $true }
+                                    Sync-UDElement -Id "recipeImage" -ArgumentList @($RecipeId)
                                 }
                             }
                         }
-                        else {
-                            New-UDElement -Tag "div" -Attributes @{
-                                style = @{
-                                    height = "150px"
-                                    borderRadius = "16px"
-                                    border = "1px solid rgba(181,140,255,0.22)"
-                                    marginBottom = "10px"
-                                    background = "linear-gradient(120deg, rgba(181,140,255,0.25), rgba(142,107,255,0.10))"
-                                }
-                            } -Content { }
-                        }
-
-                        New-UDUpload -Text "Upload Image" -Accept "image/*" -OnUpload {
-
-                            $data = $Body | ConvertFrom-Json
-
-                            if (-not $data -or -not $data.Data) {
-                                Show-UDToast -Message "Upload failed: no file data received." -Duration 5000 -BackgroundColor "#C62828"
-                                return
-                            }
-
-                            $bytes = [System.Convert]::FromBase64String($data.Data)
-
-                            if (-not $bytes -or $bytes.Length -eq 0) {
-                                Show-UDToast -Message "Upload failed: decoded file was empty." -Duration 5000 -BackgroundColor "#C62828"
-                                return
-                            }
-
-                            Set-RecipeImage -RecipeId $RecipeId -Bytes $bytes -OriginalFileName $data.Name
-
-                            Show-UDToast -Message "Image saved!" -Duration 2000
-
-                            foreach ($id in $SyncId) {
-                                if ($id) { Sync-UDElement -Id $id -ErrorAction SilentlyContinue }
-                            }
-
-                            Sync-UDElement -Id "recipeForm"
-                        }
-
-                        New-UDButton -Text "Remove Image" -Variant outlined -OnClick {
-                            Remove-RecipeImage -RecipeId $RecipeId
-                            Show-UDToast -Message "Image removed" -Duration 2000
-
-                            foreach ($id in $SyncId) {
-                                if ($id) { Sync-UDElement -Id $id -ErrorAction SilentlyContinue }
-                            }
-
-                            Sync-UDElement -Id "recipeForm"
-                        }
-
-                        New-UDHtml -Markup "<div style='height: 12px;'></div>"
                     }
                     else {
-                        New-UDAlert -Text "Save the recipe first, then edit it to upload an image." -Severity info
-                        New-UDHtml -Markup "<div style='height: 12px;'></div>"
+                        New-UDTypography -Text "A photo can be added after saving." -Variant body2 -ClassName "recipe-editor-photo-note"
                     }
 
                     # Fields
@@ -117,13 +104,13 @@ function Show-RecipeModal {
                     New-UDTextbox -Id "Tags" -Label "Tags (comma separated)" -FullWidth -Value $tagsText
 
                     New-UDGrid -Container -Spacing 2 -Content {
-                        New-UDGrid -Item -ExtraSmallSize 4 -Content {
+                        New-UDGrid -Item -ExtraSmallSize 6 -SmallSize 4 -Content {
                             New-UDTextbox -Id "PrepTimeMin" -Label "Prep (min)" -Value ($recipe.PrepTimeMin ?? "")
                         }
-                        New-UDGrid -Item -ExtraSmallSize 4 -Content {
+                        New-UDGrid -Item -ExtraSmallSize 6 -SmallSize 4 -Content {
                             New-UDTextbox -Id "CookTimeMin" -Label "Cook (min)" -Value ($recipe.CookTimeMin ?? "")
                         }
-                        New-UDGrid -Item -ExtraSmallSize 4 -Content {
+                        New-UDGrid -Item -ExtraSmallSize 6 -SmallSize 4 -Content {
                             New-UDTextbox -Id "Servings" -Label "Servings" -Value ($recipe.Servings ?? "")
                         }
                     }
@@ -132,9 +119,10 @@ function Show-RecipeModal {
                 }
 
                 # RIGHT COLUMN
-                New-UDGrid -Item -ExtraSmallSize 12 -MediumSize 6 -Content {
-                    New-UDTextbox -Id "Ingredients" -Label "Ingredients (qty|unit|item per line)" -FullWidth -Multiline -Rows 10 -Value $ingredientsText
-                    New-UDTextbox -Id "Steps" -Label "Steps (one per line)" -FullWidth -Multiline -Rows 10 -Value $stepsText
+                New-UDGrid -Item -ExtraSmallSize 12 -MediumSize 6 -ClassName "recipe-editor-column" -Content {
+                    New-UDTypography -Text "Ingredients & directions" -Variant h6 -ClassName "recipe-editor-heading"
+                    New-UDTextbox -Id "Ingredients" -Label "Ingredients (qty|unit|item per line)" -FullWidth -Multiline -Rows 8 -Value $ingredientsText
+                    New-UDTextbox -Id "Steps" -Label "Steps (one per line)" -FullWidth -Multiline -Rows 8 -Value $stepsText
                 }
             }
 
@@ -167,32 +155,18 @@ function Show-RecipeModal {
             }
         }
 
-        # Action buttons (bottom of the modal)
-        New-UDElement -Tag 'div' -Attributes @{ 
-            style = @{ 
-                display = 'flex'
-                justifyContent = 'space-between'
-                alignItems = 'center'
-                marginTop = '16px'
-            }
-        } -Content {
+    } -Footer {
+        New-UDElement -Tag 'div' -Attributes @{ className = 'modal-actions' } -Content {
             
             # Delete button (left side, only when editing)
             if ($isEdit) {
-                New-UDButton -Text "Delete Recipe" -Variant outlined -Color secondary -OnClick {
+                New-UDButton -Text "Delete Recipe" -Variant text -ClassName "modal-delete" -OnClick {
                     Show-UDModal -Header {
                         New-UDTypography -Text "Confirm Delete" -Variant h6
                     } -Content {
                         New-UDTypography -Text "Are you sure you want to delete this recipe? This action cannot be undone." -Variant body1
                         
-                        New-UDElement -Tag 'div' -Attributes @{ 
-                            style = @{ 
-                                display = 'flex'
-                                justifyContent = 'flex-end'
-                                gap = '8px'
-                                marginTop = '16px'
-                            }
-                        } -Content {
+                        New-UDElement -Tag 'div' -Attributes @{ className = 'modal-confirm-actions' } -Content {
                             New-UDButton -Text "Cancel" -Variant text -OnClick {
                                 Hide-UDModal
                             }
@@ -214,9 +188,16 @@ function Show-RecipeModal {
                 New-UDElement -Tag 'div' -Content {}
             }
 
-            # Cancel button (right side)
-            New-UDButton -Text "Cancel" -Variant text -OnClick {
-                Hide-UDModal
+            New-UDElement -Tag 'div' -Attributes @{ className = 'modal-actions-end' } -Content {
+                New-UDButton -Text "Cancel" -Variant outlined -OnClick {
+                    Hide-UDModal
+                    foreach ($id in $SyncId) {
+                        if ($id) { Sync-UDElement -Id $id -ErrorAction SilentlyContinue }
+                    }
+                }
+                New-UDButton -Text "Save Recipe" -Variant contained -OnClick {
+                    Invoke-UDForm -Id "recipeForm"
+                }
             }
         }
     } -Persistent
