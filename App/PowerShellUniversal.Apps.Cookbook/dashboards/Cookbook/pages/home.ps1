@@ -6,7 +6,7 @@ Defines the cookbook home page.
 Provides recipe search, quick actions, favorites, recent recipes, and categories.
 New-UDCookbookApp loads this page when building the app.
 #>
-$homepage = New-UDPage -Name "Home" -Url '/home' -Content {
+$homepage = New-UDPage -Name "Home" -Url '/' -Content {
 
     Start-Cookbook
     
