@@ -175,12 +175,48 @@ body, .ud-dashboard > div { background: var(--cookbook-bg) !important; }
 .MuiDialog-paper:has(#recipeForm) .MuiButton-contained:hover { background: var(--cookbook-accent-hover); }
 .MuiDialog-paper:has(#recipeForm) .modal-delete { color: var(--cookbook-highlight); }
 #recipeForm > .MuiGrid-container > .MuiGrid-container:last-child { display: none; }
+.MuiDialog-paper:has(.import-dialog), .MuiDialog-paper:has(#recipeImportForm) {
+    max-height: calc(100% - 32px);
+    margin: 16px;
+    border: 1px solid var(--cookbook-border);
+    border-radius: 8px;
+    background: var(--cookbook-surface);
+    color: var(--cookbook-text);
+    font-family: 'DM Sans', sans-serif;
+}
+.MuiDialog-paper:has(#recipeImportForm) { box-sizing: border-box; width: min(1120px, calc(100% - 32px)); max-width: 1120px; }
+.MuiDialog-paper:has(#recipeImportForm) .MuiDialogContent-root { min-width: 0; overflow-x: hidden; }
+.MuiDialog-paper:has(#recipeImportForm) .MuiDialogActions-root { flex-shrink: 0; background: var(--cookbook-surface); }
+#recipeImportForm .MuiGrid-item { min-width: 0; }
+.MuiDialog-paper:has(.import-dialog) .MuiDialogTitle-root, .MuiDialog-paper:has(#recipeImportForm) .MuiDialogTitle-root { padding: 22px 28px 16px; border-bottom: 1px solid var(--cookbook-border); }
+.MuiDialog-paper:has(.import-dialog) .MuiDialogContent-root, .MuiDialog-paper:has(#recipeImportForm) .MuiDialogContent-root { padding: 24px 28px; }
+.MuiDialog-paper:has(.import-dialog) .MuiDialogActions-root, .MuiDialog-paper:has(#recipeImportForm) .MuiDialogActions-root { padding: 14px 28px; border-top: 1px solid var(--cookbook-border); }
+.MuiDialog-paper:has(.import-dialog) .modal-title, .MuiDialog-paper:has(#recipeImportForm) .modal-title { font-family: 'DM Serif Display', Georgia, serif; font-size: 28px; font-weight: 400 !important; color: var(--cookbook-text); }
+.import-dialog .MuiFormControl-root, #recipeImportForm .MuiFormControl-root { width: 100%; margin: 0 0 16px; }
+.import-dialog .MuiInputLabel-root, #recipeImportForm .MuiInputLabel-root { position: static; transform: none; max-width: none; margin: 0 0 6px; color: var(--cookbook-text); font-size: 13px; font-weight: 700; }
+.import-dialog .MuiInputBase-root, #recipeImportForm .MuiInputBase-root { box-sizing: border-box; min-height: 42px; margin: 0; padding: 0 12px; border: 1px solid var(--cookbook-border); border-radius: 6px; background: var(--cookbook-bg); color: var(--cookbook-text); }
+.import-dialog .MuiInputBase-root:before, .import-dialog .MuiInputBase-root:after, #recipeImportForm .MuiInputBase-root:before, #recipeImportForm .MuiInputBase-root:after { display: none; }
+.import-dialog .MuiInputBase-root:focus-within, #recipeImportForm .MuiInputBase-root:focus-within { outline: 2px solid var(--cookbook-accent); outline-offset: 1px; }
+.import-dialog .MuiInputBase-input, #recipeImportForm .MuiInputBase-input { box-sizing: border-box; padding: 10px 0; font-family: 'DM Sans', sans-serif; font-size: 14px; }
+.import-dialog .MuiInputBase-multiline, #recipeImportForm .MuiInputBase-multiline { padding: 0 12px; align-items: flex-start; }
+.import-sites { padding: 14px 16px; margin-bottom: 22px; border-left: 3px solid var(--cookbook-accent); background: var(--cookbook-soft); overflow-wrap: anywhere; }
+.import-sites-title, .import-input-title { color: var(--cookbook-text); font-weight: 700 !important; margin-bottom: 6px !important; }
+.import-site-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.import-site-list .MuiChip-root { max-width: 100%; border-color: var(--cookbook-border); border-radius: 4px; background: var(--cookbook-surface); color: var(--cookbook-text); font-family: 'DM Sans', sans-serif; }
+.import-sites-note { color: var(--cookbook-muted); margin-top: 8px !important; }
+.MuiDialog-paper:has(.import-dialog) .MuiButton-root, .MuiDialog-paper:has(#recipeImportForm) .MuiButton-root { border-radius: 6px; font-family: 'DM Sans', sans-serif; font-weight: 700; text-transform: none; box-shadow: none; }
+.MuiDialog-paper:has(.import-dialog) .MuiButton-contained, .MuiDialog-paper:has(#recipeImportForm) .MuiButton-contained { background: var(--cookbook-accent); color: var(--cookbook-on-accent); }
+.MuiDialog-paper:has(.import-dialog) .MuiButton-outlined, .MuiDialog-paper:has(#recipeImportForm) .MuiButton-outlined { border-color: var(--cookbook-border); color: var(--cookbook-text); }
+#recipeImportForm > .MuiGrid-container > .MuiGrid-container:last-child { display: none; }
 @media (max-width: 600px) {
     .MuiDialog-paper:has(#recipeForm) .MuiDialogTitle-root { padding: 18px 20px 14px; }
     .MuiDialog-paper:has(#recipeForm) .MuiDialogContent-root { padding: 18px 20px; }
     .MuiDialog-paper:has(#recipeForm) .MuiDialogActions-root { padding: 12px 20px; }
     .recipe-editor-media { align-items: flex-start; }
     .recipe-editor-media .modal-image, .recipe-editor-media .modal-image-placeholder { flex-basis: 88px; width: 88px; height: 72px; }
+    .MuiDialog-paper:has(.import-dialog) .MuiDialogTitle-root, .MuiDialog-paper:has(#recipeImportForm) .MuiDialogTitle-root { padding: 18px 20px 14px; }
+    .MuiDialog-paper:has(.import-dialog) .MuiDialogContent-root, .MuiDialog-paper:has(#recipeImportForm) .MuiDialogContent-root { padding: 18px 20px; }
+    .MuiDialog-paper:has(.import-dialog) .MuiDialogActions-root, .MuiDialog-paper:has(#recipeImportForm) .MuiDialogActions-root { padding: 12px 20px; }
 }
 .modal-actions, .modal-actions-end, .modal-confirm-actions { display: flex; align-items: center; gap: 8px; }
 .modal-actions { justify-content: space-between; flex-wrap: wrap; width: 100%; }

@@ -1,3 +1,11 @@
+<#
+.SYNOPSIS
+Defines the cookbook home page.
+
+.DESCRIPTION
+Provides recipe search, quick actions, favorites, recent recipes, and categories.
+New-UDCookbookApp loads this page when building the app.
+#>
 $homepage = New-UDPage -Name "Home" -Url '/home' -Content {
 
     Start-Cookbook
@@ -63,6 +71,10 @@ $homepage = New-UDPage -Name "Home" -Url '/home' -Content {
                                     # ✅ Add = Modal
                                     New-UDButton -Text "Add Recipe" -ClassName "btn-primary" -OnClick {
                                         Show-RecipeModal -SyncId @("home")
+                                    }
+
+                                    New-UDButton -Text "Import Recipe" -ClassName "btn-ghost" -OnClick {
+                                        Show-RecipeImportModal -SyncId @("home")
                                     }
 
                                     New-UDButton -Text "Browse" -ClassName "btn-ghost" -OnClick {

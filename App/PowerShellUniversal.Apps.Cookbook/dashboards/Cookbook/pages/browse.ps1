@@ -1,3 +1,11 @@
+<#
+.SYNOPSIS
+Defines the cookbook browse page.
+
+.DESCRIPTION
+Displays recipes with search, category, and favorite filters. New-UDCookbookApp
+loads this page when building the app.
+#>
 $browse = New-UDPage -Name "Browse" -Url "/browse" -Content {
 
     # QueryString is available in PSU Pages
@@ -34,6 +42,9 @@ $browse = New-UDPage -Name "Browse" -Url "/browse" -Content {
                     New-UDButton -Text "Back" -ClassName "btn-ghost" -OnClick { Invoke-UDRedirect -Url "/" }
                     New-UDButton -Text "Add Recipe" -ClassName "btn-primary" -OnClick {
                         Show-RecipeModal -RecipeId 0 -SyncId @("recipeCards", "tagChips")
+                    }
+                    New-UDButton -Text "Import Recipe" -ClassName "btn-ghost" -OnClick {
+                        Show-RecipeImportModal -SyncId @("recipeCards", "tagChips")
                     }
                 }
             }

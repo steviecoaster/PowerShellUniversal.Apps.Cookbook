@@ -12,7 +12,7 @@
     RootModule        = '.\PowerShellUniversal.Apps.Cookbook.psm1'
 
     # Version number of this module.
-    ModuleVersion     = '1.6.0'
+    ModuleVersion     = '1.7.0'
 
     # Supported PSEditions
     # CompatiblePSEditions = @()
@@ -33,7 +33,7 @@
     Description       = 'A cookbook app for PowerShell Universal'
 
     # Minimum version of the PowerShell engine required by this module
-    # PowerShellVersion = ''
+    PowerShellVersion = '7.0'
 
     # Name of the PowerShell host required by this module
     # PowerShellHostName = ''
@@ -71,6 +71,8 @@
     # Functions to export from this module, for best performance, do not use wildcards and do not delete the entry, use an empty array if there are no functions to export.
     FunctionsToExport = @(
         'ConvertFrom-IngredientText',
+        'ConvertFrom-RecipeHtml',
+        'ConvertFrom-RecipeJson',
         'ConvertFrom-StepText',
         'ConvertFrom-TagText',
         'ConvertTo-IngredientText',
@@ -91,29 +93,25 @@
         'Get-RecipeImageResponse',
         'Get-RecipeImageUrl',
         'Get-RecipeIngredient',
-        'Get-RecipeMigration',
         'Get-RecipeMigrationFile',
-        'Get-RecipeMigrationFolder',
-        'Get-RecipeSchemaVersion',
         'Get-RecipeStat',
         'Get-RecipeStep',
         'Get-RecipeTag',
         'Get-RecipeByTag',
         'Get-Tag',
         'Initialize-CookbookData',
+        'Import-Recipe',
+        'Import-RecipeFromUrl',
         'Invoke-CookbookDatabaseMigration',
         'Invoke-RecipeImageEndpoint',
-        'Invoke-RecipeMigration',
         'Move-CookbookData',
         'New-UDCookbookApp',
         'Remove-Recipe',
         'Remove-RecipeImage',
-        'Repair-RecipeSchemaVersion',
         'Save-Recipe',
         'Set-RecipeFavorite',
         'Set-RecipeImage',
         'Set-RecipeIngredientsFromText',
-        'Set-RecipeSchemaVersion',
         'Set-RecipeStepsFromText',
         'Set-RecipeTagFromText',
         'Start-Cookbook',
@@ -125,17 +123,18 @@
         'Initialize-RecipeDbFile',
         'Invoke-RecipeDbQuery',
         'Invoke-UniversalSQLiteQuery',
+        'Show-RecipeImportModal',
         'Show-RecipeModal'
     )
 
     # Cmdlets to export from this module, for best performance, do not use wildcards and do not delete the entry, use an empty array if there are no cmdlets to export.
-    CmdletsToExport   = '*'
+    CmdletsToExport   = @()
 
     # Variables to export from this module
     VariablesToExport = '*'
 
     # Aliases to export from this module, for best performance, do not use wildcards and do not delete the entry, use an empty array if there are no aliases to export.
-    AliasesToExport   = '*'
+    AliasesToExport   = @()
 
     # DSC resources to export from this module
     # DscResourcesToExport = @()
