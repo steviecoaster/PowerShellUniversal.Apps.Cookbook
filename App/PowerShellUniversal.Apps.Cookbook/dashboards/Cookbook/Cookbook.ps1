@@ -1,3 +1,11 @@
+<#
+.SYNOPSIS
+Builds the PowerShell Universal cookbook app.
+
+.DESCRIPTION
+Combines the loaded cookbook pages and navigation into the Kitchen Library app.
+This script is executed by New-UDCookbookApp.
+#>
 [CmdletBinding()]
 Param()
 
@@ -16,6 +24,7 @@ end {
         Pages            = @($homepage,$browse,$recipe,$print)
         Navigation       = $Navigation
         NavigationLayout = 'Temporary'
+        Scripts          = @('/cookbook-assets/register-pwa.js')
     }
 
     New-UDApp @app

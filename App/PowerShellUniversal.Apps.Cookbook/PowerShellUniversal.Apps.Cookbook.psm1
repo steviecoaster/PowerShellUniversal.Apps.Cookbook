@@ -1,3 +1,15 @@
+<#
+.SYNOPSIS
+Loads the PowerShell Universal cookbook module.
+
+.DESCRIPTION
+Loads cookbook functions, initializes the recipe database and image directory,
+and prepares the optional PWA assets beside the database.
+
+.EXAMPLE
+$params = @{ Name = 'PowerShellUniversal.Apps.Cookbook' }
+Import-Module @params
+#>
 # Dot source all public and private functions
 $Public  = @( Get-ChildItem -Path (Join-Path $PSScriptRoot 'public'  '*.ps1') -ErrorAction SilentlyContinue )
 $Private = @( Get-ChildItem -Path (Join-Path $PSScriptRoot 'private' '*.ps1') -ErrorAction SilentlyContinue )
@@ -45,3 +57,9 @@ if (-not (Test-Path $Script:RecipeImageRoot)) {
 # Initialize DB + schema (idempotent)
 Initialize-RecipeDbFile -Database $Script:RecipeDbPath
 Initialize-RecipeDatabase -Schema $SchemaPath -Database $Script:RecipeDbPath
+try {
+    Initialize-CookbookPwa -DatabasePath $Script:RecipeDbPath -AssetPath (Join-Path $PSScriptRoot 'assets/pwa') -ErrorAction Stop | Out-Null
+}
+catch {
+    Write-Warning "Cookbook PWA assets could not be initialized: $($_.Exception.Message)"
+}
