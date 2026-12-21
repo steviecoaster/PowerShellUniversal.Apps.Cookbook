@@ -1,3 +1,11 @@
+<#
+.SYNOPSIS
+Defines the print-friendly recipe page.
+
+.DESCRIPTION
+Displays a recipe and its directions in a print layout. New-UDCookbookApp loads
+this page when building the app.
+#>
 $print = New-UDPage -Name "Print" -Url "/print/:id" -Blank -Content {
 
     $recipeId = [int]$id

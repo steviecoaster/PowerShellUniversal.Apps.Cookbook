@@ -7,7 +7,8 @@ function Get-RecipeImageFilePath {
     Joins the supplied file name to the configured recipe image directory.
 
     .PARAMETER RecipeId
-    Identifier of the recipe associated with the image.
+    Identifier of the recipe associated with the image. Retained for
+    compatibility; the path is built from FileName.
 
     .PARAMETER FileName
     Name of the image file.

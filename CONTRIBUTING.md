@@ -12,7 +12,13 @@ Pull requests are welcome. Keep changes focused and add unit-friendly functions 
 
 ## Testing and validation
 
-Run [Test-RecipeModal.ps1](tests/Test-RecipeModal.ps1) in a fresh PowerShell 7 process to check image upload, removal, Save, and Cancel callbacks without accessing the database. To validate changes manually:
+Run [Test-RecipeModal.ps1](tests/Test-RecipeModal.ps1) in a fresh PowerShell 7 process to check delete confirmation and navigation callbacks without accessing the database.
+
+Run [Test-RecipeImportApi.ps1](tests/Test-RecipeImportApi.ps1) for import parsing and modal callbacks, [Test-RecipeImportImage.ps1](tests/Test-RecipeImportImage.ps1) for image download safeguards, [Test-RecipeStorage.ps1](tests/Test-RecipeStorage.ps1) for SQLite storage and rollback checks, and [Test-CookbookPwa.ps1](tests/Test-CookbookPwa.ps1) for PWA setup and registration. The storage and PWA tests require `sqlite3` and use temporary databases.
+
+Run [Test-PowerShellConventions.ps1](tests/Test-PowerShellConventions.ps1) to check help, parameter attributes, argument spacing, splatted help examples, function file names, and manifest exports without executing the app.
+
+To validate changes manually:
 
 1. Load the app into a PowerShell Universal development instance.
 2. Add and edit recipes, then verify that changes persist in the SQLite database.

@@ -1,3 +1,11 @@
+<#
+.SYNOPSIS
+Registers the cookbook app with PowerShell Universal.
+
+.DESCRIPTION
+Defines the Recipe Manager app at /cookbook using the installed cookbook module.
+PowerShell Universal loads this configuration from the module's .universal folder.
+#>
 $app = @{
     Name = 'Recipe Manager'
     BaseUrl = '/cookbook'
