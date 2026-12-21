@@ -34,15 +34,21 @@ function Set-RecipeTagFromText {
     
     $tags = ConvertFrom-TagText -Text $Text
 
-    Invoke-RecipeDbQuery -Query "DELETE FROM RecipeTags WHERE RecipeId = $RecipeId;" | Out-Null
+    $query = [System.Text.StringBuilder]::new()
+    [void]$query.AppendLine('.bail on')
+    [void]$query.AppendLine('BEGIN;')
+    [void]$query.AppendLine("DELETE FROM RecipeTags WHERE RecipeId = $RecipeId;")
 
     foreach ($tag in $tags) {
         $safeTag = ConvertTo-SqlSafe $tag
 
-        Invoke-RecipeDbQuery -Query @"
+        [void]$query.AppendLine(@"
 INSERT OR IGNORE INTO Tags (Name) VALUES ('$safeTag');
 INSERT OR IGNORE INTO RecipeTags (RecipeId, TagId)
 SELECT $RecipeId, TagId FROM Tags WHERE Name='$safeTag';
-"@ | Out-Null
+"@)
     }
+
+    [void]$query.AppendLine('COMMIT;')
+    Invoke-RecipeDbQuery -Query $query.ToString() | Out-Null
 }

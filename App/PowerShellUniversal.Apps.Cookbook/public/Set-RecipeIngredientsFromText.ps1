@@ -34,7 +34,10 @@ function Set-RecipeIngredientsFromText {
 
     $ingredients = ConvertFrom-IngredientText -Text $Text
 
-    Invoke-RecipeDbQuery -Query "DELETE FROM Ingredients WHERE RecipeId = $RecipeId;" | Out-Null
+    $query = [System.Text.StringBuilder]::new()
+    [void]$query.AppendLine('.bail on')
+    [void]$query.AppendLine('BEGIN;')
+    [void]$query.AppendLine("DELETE FROM Ingredients WHERE RecipeId = $RecipeId;")
 
     $i = 0
     foreach ($ing in @($ingredients)) {
@@ -45,11 +48,11 @@ function Set-RecipeIngredientsFromText {
 
         if (-not $item) { continue }
 
-        Invoke-RecipeDbQuery -Query @"
-INSERT INTO Ingredients (RecipeId, Item, Quantity, Unit, SortOrder)
-VALUES ($RecipeId, '$item', '$qty', '$unit', $i);
-"@ | Out-Null
+        [void]$query.AppendLine("INSERT INTO Ingredients (RecipeId, Item, Quantity, Unit, SortOrder) VALUES ($RecipeId, '$item', '$qty', '$unit', $i);")
 
         $i++
     }
+
+    [void]$query.AppendLine('COMMIT;')
+    Invoke-RecipeDbQuery -Query $query.ToString() | Out-Null
 }

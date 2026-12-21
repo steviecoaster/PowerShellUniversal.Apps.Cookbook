@@ -34,18 +34,21 @@ function Set-RecipeStepsFromText {
 
     $steps = ConvertFrom-StepText -Text $Text
 
-    Invoke-RecipeDbQuery -Query "DELETE FROM Steps WHERE RecipeId = $RecipeId;" | Out-Null
+    $query = [System.Text.StringBuilder]::new()
+    [void]$query.AppendLine('.bail on')
+    [void]$query.AppendLine('BEGIN;')
+    [void]$query.AppendLine("DELETE FROM Steps WHERE RecipeId = $RecipeId;")
 
     $s = 0
     foreach ($step in $steps) {
         $instruction = ConvertTo-SqlSafe $step
         if (-not $instruction) { continue }
 
-        Invoke-RecipeDbQuery -Query @"
-INSERT INTO Steps (RecipeId, Instruction, SortOrder)
-VALUES ($RecipeId, '$instruction', $s);
-"@ | Out-Null
+        [void]$query.AppendLine("INSERT INTO Steps (RecipeId, Instruction, SortOrder) VALUES ($RecipeId, '$instruction', $s);")
 
         $s++
     }
+
+    [void]$query.AppendLine('COMMIT;')
+    Invoke-RecipeDbQuery -Query $query.ToString() | Out-Null
 }

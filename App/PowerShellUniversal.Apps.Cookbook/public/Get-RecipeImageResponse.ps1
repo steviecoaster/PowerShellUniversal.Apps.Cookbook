@@ -4,7 +4,7 @@ function Get-RecipeImageResponse {
     Builds a PowerShell Universal API response for a recipe image.
 
     .DESCRIPTION
-    Reads the recorded image from the RecipeBook image directory and returns its
+    Reads the recorded image from the configured image directory and returns its
     bytes with a content type, or a 404 response when the image is unavailable.
 
     .PARAMETER Id
@@ -31,7 +31,7 @@ WHERE RecipeId = $Id;
         return New-PSUApiResponse -StatusCode 404 -Body "Image not found."
     }
 
-    $imageFolder = Join-Path $env:ProgramData "RecipeBook\Images"
+    $imageFolder = Get-RecipeImageFolder
     $path = Join-Path $imageFolder $row.ImageFileName
 
     if (-not (Test-Path $path)) {
