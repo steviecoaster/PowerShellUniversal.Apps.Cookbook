@@ -13,6 +13,9 @@ function Show-RecipeModal {
     .PARAMETER SyncId
     Component identifiers to refresh after the dialog closes or saves changes.
 
+    .PARAMETER DeleteRedirectUrl
+    Optional app-relative URL to navigate to after deleting the recipe.
+
     .EXAMPLE
     $params = @{ RecipeId = 42; SyncId = @('recipeView') }
     Show-RecipeModal @params
@@ -23,7 +26,10 @@ function Show-RecipeModal {
         [int]$RecipeId = 0,
 
         [Parameter()]
-        [string[]]$SyncId = @()
+        [string[]]$SyncId = @(),
+
+        [Parameter()]
+        [string]$DeleteRedirectUrl
     )
 
     $isEdit = $RecipeId -gt 0
@@ -192,14 +198,18 @@ function Show-RecipeModal {
                                 Hide-UDModal
                             }
                             New-UDButton -Text "Delete" -Color secondary -OnClick {
-                                Remove-Recipe -RecipeId $RecipeId
+                                Remove-Recipe -RecipeId $RecipeId -ErrorAction Stop
                                 Hide-UDModal
                                 Show-UDToast -Message "Recipe deleted" -Duration 2000
-                                
-                                foreach ($id in $SyncId) {
-                                    if ($id) { Sync-UDElement -Id $id -ErrorAction SilentlyContinue }
-                                }
                                 Hide-UDModal
+                                if ($DeleteRedirectUrl) {
+                                    Invoke-UDRedirect -Url $DeleteRedirectUrl
+                                }
+                                else {
+                                    foreach ($id in $SyncId) {
+                                        if ($id) { Sync-UDElement -Id $id -ErrorAction SilentlyContinue }
+                                    }
+                                }
                             }
                         }
                     } -Persistent

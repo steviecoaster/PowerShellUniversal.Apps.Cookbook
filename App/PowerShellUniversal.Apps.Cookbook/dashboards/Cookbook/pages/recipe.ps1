@@ -1,3 +1,11 @@
+<#
+.SYNOPSIS
+Defines the recipe details page.
+
+.DESCRIPTION
+Displays a recipe, its image, ingredients, directions, and notes, with edit and
+print actions. New-UDCookbookApp loads this page when building the app.
+#>
  $recipe = New-UDPage -Name "Recipe" -Url "/recipe/:id" -Content {
 
     # Route param :id becomes $id
@@ -27,7 +35,7 @@
                     }
 
                     New-UDButton -Text "Edit" -ClassName "btn-primary" -OnClick {
-                        Show-RecipeModal -RecipeId $recipeId -SyncId @("recipeView")
+                        Show-RecipeModal -RecipeId $recipeId -SyncId @("recipeView") -DeleteRedirectUrl '/browse'
                     }
                 }
 
