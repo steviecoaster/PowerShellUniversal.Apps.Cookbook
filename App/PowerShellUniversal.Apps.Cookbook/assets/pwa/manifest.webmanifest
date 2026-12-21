@@ -3,7 +3,7 @@
   "name": "Kitchen Library",
   "short_name": "Cookbook",
   "description": "Your recipes, ready when you are.",
-  "start_url": "/cookbook/home",
+  "start_url": "/cookbook",
   "scope": "/cookbook/",
   "display": "standalone",
   "background_color": "#f4f6f2",
