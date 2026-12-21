@@ -4,7 +4,7 @@
   "short_name": "Cookbook",
   "description": "Your recipes, ready when you are.",
   "start_url": "/cookbook",
-  "scope": "/cookbook/",
+  "scope": "/cookbook",
   "display": "standalone",
   "background_color": "#f4f6f2",
   "theme_color": "#1d5b4b",

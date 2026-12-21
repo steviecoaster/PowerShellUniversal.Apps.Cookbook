@@ -27,7 +27,7 @@ function Initialize-CookbookPwa {
         [string]$AssetPath
     )
 
-    $files = @('manifest.webmanifest', 'register-pwa.js', 'icon-192.png', 'icon-512.png')
+    $files = @('manifest.webmanifest', 'register-pwa.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png')
     foreach ($file in $files) {
         if (-not (Test-Path -LiteralPath (Join-Path $AssetPath $file) -PathType Leaf)) {
             throw "PWA asset not found: $file"

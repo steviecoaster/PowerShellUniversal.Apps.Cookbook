@@ -13,7 +13,7 @@ if (-not (Get-Module PowerShellUniversal.Apps.Cookbook)) {
 
 $cookbookDatabaseDirectory = Split-Path -Parent (Get-RecipeDatabasePath)
 $cookbookPwaPath = Join-Path $cookbookDatabaseDirectory 'pwa'
-foreach ($cookbookPwaFile in @('manifest.webmanifest', 'register-pwa.js', 'icon-192.png', 'icon-512.png')) {
+foreach ($cookbookPwaFile in @('manifest.webmanifest', 'register-pwa.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png')) {
     if (-not (Test-Path -LiteralPath (Join-Path $cookbookPwaPath $cookbookPwaFile) -PathType Leaf)) {
         throw "Cookbook PWA asset not found: $cookbookPwaFile"
     }

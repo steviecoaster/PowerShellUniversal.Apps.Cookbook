@@ -33,7 +33,7 @@ try {
         throw 'Published folder does not point exclusively to the PWA directory.'
     }
 
-    $assetNames = @('manifest.webmanifest', 'register-pwa.js', 'icon-192.png', 'icon-512.png')
+    $assetNames = @('manifest.webmanifest', 'register-pwa.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png')
     if (@(Get-ChildItem -LiteralPath $destination -File).Count -ne $assetNames.Count) { throw 'Unexpected published assets.' }
     foreach ($asset in $assetNames) {
         $source = Join-Path $moduleRoot 'assets' 'pwa' $asset
@@ -43,9 +43,37 @@ try {
         }
     }
 
+    function New-PSUEndpoint {
+        param($Url, $Method, $Module, $Command, $Endpoint)
+        [pscustomobject]@{ Url = $Url; Method = $Method; Endpoint = $Endpoint }
+    }
+    function New-PSUApiResponse {
+        param($ContentType, $Data)
+        [pscustomobject]@{ ContentType = $ContentType; Data = $Data }
+    }
+    $iconEndpoint = @(. (Join-Path $moduleRoot '.universal' 'endpoints.ps1') | Where-Object { $_.Url -eq '/apple-touch-icon.png' })
+    if ($iconEndpoint.Count -ne 1 -or $iconEndpoint[0].Method -ne 'Get') { throw 'The iOS icon endpoint is not registered.' }
+    $iconResponse = & $iconEndpoint[0].Endpoint
+    $expectedIcon = [System.IO.File]::ReadAllBytes((Join-Path $destination 'apple-touch-icon.png'))
+    if ($iconResponse.ContentType -ne 'image/png' -or -not [System.Linq.Enumerable]::SequenceEqual([byte[]]$iconResponse.Data, [byte[]]$expectedIcon)) {
+        throw 'The iOS icon endpoint returned the wrong content.'
+    }
+
     $manifestPath = Join-Path $destination 'manifest.webmanifest'
     $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
-    if ($manifest.id -ne '/cookbook/' -or $manifest.start_url -ne '/cookbook/home' -or $manifest.scope -ne '/cookbook/' -or $manifest.display -ne 'standalone') {
+    function New-PSUApp {
+        param($Name, $BaseUrl, $FavIcon, $Module, $Command, $AutoDeploy, $Description, $Environment)
+        [pscustomobject]@{ BaseUrl = $BaseUrl; FavIcon = $FavIcon }
+    }
+    $appRegistration = . (Join-Path $moduleRoot '.universal' 'dashboards.ps1')
+    if ($appRegistration.FavIcon -ne '/cookbook-assets/icon-192.png') { throw 'The app favicon is not configured.' }
+    function New-UDPage {
+        param($Name, $Url, $Content)
+        [pscustomobject]@{ Url = $Url }
+    }
+    . (Join-Path $moduleRoot 'dashboards' 'Cookbook' 'pages' 'home.ps1')
+    $homeUrl = $appRegistration.BaseUrl.TrimEnd('/') + $homepage.Url.TrimEnd('/')
+    if ($manifest.id -ne '/cookbook/' -or $manifest.start_url -ne $homeUrl -or $manifest.scope -ne $appRegistration.BaseUrl.TrimEnd('/') -or $manifest.display -ne 'standalone') {
         throw 'PWA manifest does not describe the cookbook app.'
     }
     foreach ($size in @(192, 512)) {

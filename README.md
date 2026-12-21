@@ -84,13 +84,13 @@ Install and run inside PowerShell Universal
 
 ### Android
 
-1. In Chrome on the phone, open your PSU server's `/cookbook/home` URL over HTTPS and sign in if prompted.
+1. In Chrome on the phone, open your PSU server's `/cookbook/` URL over HTTPS and sign in if prompted.
 2. Open Chrome's three-dot menu and select **Install app** or **Add to Home screen**, then follow the prompts.
 3. Open **Kitchen Library** from the phone's home screen.
 
 ### iPhone
 
-1. In Safari on the iPhone, open your PSU server's `/cookbook/home` URL over HTTPS and sign in if prompted.
+1. In Safari on the iPhone, open your PSU server's `/cookbook/` URL over HTTPS and sign in if prompted.
 2. Tap **Share**, then **Add to Home Screen**.
 3. Enable **Open as Web App** if offered, then tap **Add**.
 4. Open **Kitchen Library** from the phone's home screen.

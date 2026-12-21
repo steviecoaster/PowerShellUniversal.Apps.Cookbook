@@ -9,6 +9,7 @@ PowerShell Universal loads this configuration from the module's .universal folde
 $app = @{
     Name = 'Recipe Manager'
     BaseUrl = '/cookbook'
+    FavIcon = '/cookbook-assets/icon-192.png'
     Module = 'PowerShellUniversal.Apps.Cookbook'
     Command = 'New-UDCookbookApp'
     AutoDeploy = $true
